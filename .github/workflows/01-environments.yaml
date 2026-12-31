@@ -62,8 +62,9 @@ jobs:
                 docker run -d -p 5000:5000 --name flask-container ${{vars.DOCKERHUB_USERNAME}}/flask-demo:${{github.sha}}
             - name: smoke test
               run: |
-                curl --fail http://localhost:5000
-                curl --fail http://localhost:5000/health
+                sleep 7
+                curl --fail http://127.0.0.1:5000
+                curl --fail http://127.0.0.1:5000/health
             - name: docker container logs
               run: |
                 docker logs flask-container
@@ -95,8 +96,9 @@ jobs:
                 docker run -d -p 5000:5000 --name flask-container ${{vars.DOCKERHUB_USERNAME}}/flask-demo:${{github.sha}}
             - name: smoke test
               run: |
-                curl --fail http://localhost:5000
-                curl --fail http://localhost:5000/health
+                sleep 7
+                curl --fail http://127.0.0.1:5000
+                curl --fail http://127.0.0.1:5000/health
             - name: docker container logs
               run: |
                 docker logs flask-container
