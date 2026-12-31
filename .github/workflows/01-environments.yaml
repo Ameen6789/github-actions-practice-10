@@ -67,7 +67,7 @@ jobs:
                 curl --fail http://127.0.0.1:5000/health
             - name: docker container logs
               run: |
-                docker logs flask-container
+                docker logs flask-container 
     deploy-prod-job:
         name: prod deploy
         if: ${{github.ref_name=='main'}}
