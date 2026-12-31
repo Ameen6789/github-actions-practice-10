@@ -39,8 +39,8 @@ jobs:
               run: echo "${{github.ref}}"
             - name: display env configuration
               run: |
-                ${{vars.APP_URL}}
-                ${{vars.DEBUG_MODE}}
+                echo "app url: ${{vars.APP_URL}}"
+                echo "debug mode:${{vars.DEBUG_MODE}}"
 
             - name: login to dockerhub
               uses: docker/login-action@v4
@@ -79,8 +79,8 @@ jobs:
                 echo "branch: ${{github.ref}}"
             - name: display env configuration
               run: |
-                ${{vars.APP_URL}}
-                ${{vars.DEBUG_MODE}}
+                echo "app url: ${{vars.APP_URL}}"
+                echo "debug mode:${{vars.DEBUG_MODE}}"
 
             - name: login to dockerhub
               uses: docker/login-action@v4
