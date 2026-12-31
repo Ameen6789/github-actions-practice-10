@@ -49,14 +49,7 @@ jobs:
                 username: ${{vars.DOCKERHUB_USERNAME}}
                 password: ${{secrets.DOCKERHUB_SECRET}}
 
-            - name: BUILD AND PUSH TO DOCKER
-              uses: docker/build-push-action@v7
-              with: 
-                context: .
-                push: true
-                tags: |
-                    ${{vars.DOCKERHUB_USERNAME}}/flask-demo:${{github.sha}}
-                    ${{vars.DOCKERHUB_USERNAME}}/flask-demo:latest
+
             - name: run container
               run: |
                 docker run -d -p 5000:5000 --name flask-container ${{vars.DOCKERHUB_USERNAME}}/flask-demo:${{github.sha}}
